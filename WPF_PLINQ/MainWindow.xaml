@@ -5,13 +5,18 @@
         xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
         xmlns:local="clr-namespace:WPF_PLINQ"
         mc:Ignorable="d"
-        Title="Садыкова" Height="450" Width="800">
+        Title="Садыкова" Height="650" Width="1200">
     <Grid>
         <Grid.ColumnDefinitions>
             <ColumnDefinition Width="auto"/>
             <ColumnDefinition/>
+            <ColumnDefinition Width="230"/>
         </Grid.ColumnDefinitions>
         <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
             <RowDefinition Height="auto"/>
@@ -20,7 +25,7 @@
             <RowDefinition Height="*"/>
         </Grid.RowDefinitions>
         <Label Grid.Row="0" Grid.Column="0">Количество строк N</Label>
-        <TextBox Name="tbCount" Grid.Row="0" Grid.Column="1" Margin="0,5,0,5">1000000</TextBox>
+        <TextBox Name="tbCount" Grid.Row="0" Grid.Column="1" Margin="0,5,0,5" VerticalAlignment="Top">1000000</TextBox>
         <Label Grid.Row="1" Grid.Column="0">Минимальное число</Label>
         <TextBox Name="tbMin" Grid.Row="1" Grid.Column="1" Margin="0,5,0,5">0</TextBox>
         <Label Grid.Row="2" Grid.Column="0">Максимальное число</Label>
@@ -28,5 +33,18 @@
         <Button Name="btFill" Grid.Row="3" Grid.Column="1" Margin="0,5,0,5" Click="btFill_Click">Заполнить массив</Button>
         <Label Grid.Row="4" Grid.Column="0">Строки массива</Label>
         <TextBlock Name="tbStrings" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center">массив еще не создан</TextBlock>
+        <Label Grid.Row="5" Grid.Column="0">Условие</Label>
+        <ComboBox Name="cbCondition" Grid.Row="5" Grid.Column="1" SelectedIndex="0" Margin="0,5,0,5">
+            <ComboBoxItem>1. Четные числа</ComboBoxItem>
+            <ComboBoxItem>2. Нечетные числа</ComboBoxItem>
+            <ComboBoxItem>3. Вторая + предпоследняя цифра = 6</ComboBoxItem>
+            <ComboBoxItem>4. Сумма всех цифр = 13</ComboBoxItem>
+        </ComboBox>
+        <CheckBox Name="chbParallel" Grid.Row="6" Grid.Column="1" Margin="0,5,0,5">PLINQ (параллельный запрос)</CheckBox>
+        <Button Name="btFind" Grid.Row="7" Grid.Column="1" IsEnabled="False" Click="btFind_Click">Выполнить запрос</Button>
+        <Label Grid.Row="8" Grid.Column="0">Результат</Label>
+        <TextBlock Name="tbResult" Grid.Row="8" Grid.Column="1" VerticalAlignment="Center"/>
+        <TextBlock Name="tbGroup" Grid.Row="0" Grid.Column="2" Margin="10,5,5,5" VerticalAlignment="Center" TextWrapping="Wrap">Числа группы по убыванию</TextBlock>
+        <ListBox Name="lbGroup" Grid.Row="1" Grid.RowSpan="9" Grid.Column="2" Margin="10,0,5,5"/>
     </Grid>
 </Window>
