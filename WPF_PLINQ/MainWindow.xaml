@@ -7,6 +7,26 @@
         mc:Ignorable="d"
         Title="Садыкова" Height="450" Width="800">
     <Grid>
-
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="auto"/>
+            <ColumnDefinition/>
+        </Grid.ColumnDefinitions>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="auto"/>
+            <RowDefinition Height="*"/>
+        </Grid.RowDefinitions>
+        <Label Grid.Row="0" Grid.Column="0">Количество строк N</Label>
+        <TextBox Name="tbCount" Grid.Row="0" Grid.Column="1" Margin="0,5,0,5">1000000</TextBox>
+        <Label Grid.Row="1" Grid.Column="0">Минимальное число</Label>
+        <TextBox Name="tbMin" Grid.Row="1" Grid.Column="1" Margin="0,5,0,5">0</TextBox>
+        <Label Grid.Row="2" Grid.Column="0">Максимальное число</Label>
+        <TextBox Name="tbMax" Grid.Row="2" Grid.Column="1" Margin="0,5,0,5">1000000</TextBox>
+        <Button Name="btFill" Grid.Row="3" Grid.Column="1" Margin="0,5,0,5" Click="btFill_Click">Заполнить массив</Button>
+        <Label Grid.Row="4" Grid.Column="0">Строки массива</Label>
+        <TextBlock Name="tbStrings" Grid.Row="4" Grid.Column="1" VerticalAlignment="Center">массив еще не создан</TextBlock>
     </Grid>
 </Window>
