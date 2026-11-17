@@ -20,6 +20,10 @@
 
             double ratio = plinqTime / linqTime; //какую долю от времени LINQ занял PLINQ
 
+            //до 10 % замеры от запуска к запуску и так расходятся
+            if (ratio > 0.9 && ratio < 1.1)
+                return "разница меньше 10 %";
+
             if (ratio < 1)
                 return $"в {1 / ratio:F1} раза в пользу PLINQ";
 
